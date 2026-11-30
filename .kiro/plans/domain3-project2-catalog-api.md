@@ -1,6 +1,21 @@
-# Domain 3, Project 2: A cached, globally delivered catalog API
+# Domain 3, Project 2: A cached, globally delivered catalog API for an outdoor-gear retailer (fast product pages worldwide that survive a database failure)
 
 **Status:** Draft, awaiting user approval. Nothing in this plan has been built or created in AWS.
+
+## The goal in plain English
+
+**What you are building:** Imagine an outdoor-gear retailer with 120,000 products and customers in Australia, Europe and North America. You will build the service that shows a product, its price and its stock. Each request is answered by the nearest of three places: a copy close to the customer (through CloudFront, a worldwide network of local servers), a fast memory store, or the database.
+
+**Why it is worth building:** Products are looked at about 400 times for every change, and a sale multiplies that by ten within minutes. Today pages in Europe take over two seconds, the database maxes out in sales, and a failover caused minutes of errors.
+
+**What you will have at the end:**
+- Load the same product from Sydney and from Europe and see how much the nearby copy saves.
+- Change a price and see it appear within a minute.
+- Force a database failover while traffic is running and see only a few seconds of disruption.
+- Try to reach the server directly, skipping the nearby copies, and be refused.
+- A table of what each layer saves in speed and costs per month.
+
+**What you will learn for the exam:** Questions like "reads are slow for distant users" or "the database is overloaded" ask you to pick a cache, read copy, edge network or database type. You will have measured each.
 
 | Item | Value |
 |---|---|
@@ -21,9 +36,13 @@
 
 ### Goal
 
+The plain-English version is in the section at the top. The paragraph below states the measurable targets the milestones check.
+
 Build one catalog API for 120,000 products that is answered at three places (CloudFront, the application cache, the database), then measure what each layer buys: p95 under 100 ms from the same Region and under 300 ms from another continent once warm, price updates visible within 60 seconds, a database failover that causes a blip of seconds, and an origin that cannot be reached except through CloudFront. Finish with a hit ratio and latency figure for each layer, the monthly cost of each layer, and a written Aurora vs DynamoDB decision record.
 
-### In scope
+### Technical inventory (reference, skip on first read)
+
+The list below is the reference inventory. The milestones explain each piece.
 
 - VPC `10.20.0.0/16`, two AZs, public /24 subnets and isolated data /24 subnets, internet gateway, S3 gateway endpoint, no NAT gateway.
 - Aurora PostgreSQL Serverless v2 (0.5 to 8 ACUs), one writer and one reader in different AZs, RDS-managed secret.

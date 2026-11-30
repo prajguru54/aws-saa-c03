@@ -1,6 +1,20 @@
-# Plan: Domain 1, Project 3: An encrypted, compliant document vault
+# Plan: Domain 1, Project 3: A locked document vault for a law practice (encrypted, compliant document vault)
 
 **Status:** Draft, awaiting user approval. Nothing in this plan has been built. No AWS resource, project folder, or commit exists yet.
+
+## The goal in plain English
+
+**What you are building:** Imagine a 25-person family law and health-records practice in Sydney. Its scanned contracts and medical reports sit in a shared drive and a personal cloud folder. You will move them into a private vault on AWS. Staff upload and download through a small web service. Each document is stored in Amazon S3 (AWS file storage) and encrypted with a key the practice controls.
+
+**Why it is worth building:** An insurer's audit found that anyone with a folder link could download files, a former employee had deleted a client folder on the way out, and nobody could say who had opened a particular medical report last year.
+
+**What you will have at the end:**
+- Try to delete or overwrite a stored document before its retention date and see it refused.
+- Switch the key off and watch every document become unreadable, then switch it back on.
+- Read a document from a copy in a second Australian Region (Melbourne).
+- Answer "who opened this report, and when?" from a log the app team cannot edit.
+
+**What you will learn for the exam:** You will be ready for questions like "the company must control its encryption keys" or "objects must not be deleted for seven years".
 
 | Item | Value |
 |---|---|
@@ -17,8 +31,8 @@
 
 ## 1. Goal and scope
 
-### What gets built
-A document vault for a 25-person family law and health-records practice:
+### Technical inventory (reference, skip on first read)
+The numbered list below is the reference inventory. The milestones explain each piece.
 
 1. A **multi-Region KMS customer managed key** `alias/saa-d1-vault` (primary Sydney, replica Melbourne), automatic rotation, a reviewed key policy.
 2. An S3 vault bucket `saa-d1-<yourname>-docvault`: SSE-KMS default encryption with Bucket Keys, Block Public Access, versioning, Object Lock (governance, 1 day in the lab), a TLS-and-encryption-enforcing bucket policy, Lifecycle to Glacier Instant Retrieval and Deep Archive.

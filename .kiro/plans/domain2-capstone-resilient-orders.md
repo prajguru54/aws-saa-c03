@@ -2,6 +2,20 @@
 
 **Status:** Draft, awaiting user approval. No code, folders, or AWS resources exist yet.
 
+## The goal in plain English
+
+**What you are building:** Imagine a small online shop that takes customer orders. The website runs across three data centres (zones) in Sydney. Behind it, orders pass through waiting lines (queues) and a step-by-step workflow for payment and stock. A warm standby in Melbourne keeps a copy of the orders and documents and can take over. It combines your three earlier projects into one product.
+
+**Why it is worth building:** Real outages come in different sizes. One server dies, a whole zone goes dark, a whole Region fails, or bad data gets copied everywhere. Parts that each survive on their own can still fail when joined, for example orders that were accepted in Sydney but not yet processed when it went down.
+
+**What you will have at the end:**
+- A server removed on purpose, with a replacement appearing and no order lost.
+- A zone cut off, with the shop still taking orders.
+- Sydney switched off, with Melbourne taking over and finishing the unfinished orders.
+- A corrupted-data drill, restored from a locked backup.
+
+**What you will learn for the exam:** Questions that describe a failure of any size and ask for the cheapest design that still meets the stated recovery time and data-loss limits.
+
 | Item | Value |
 |---|---|
 | Source of truth | `docs/domain/saa-c03-domain2-study-guide.html`, closing chapter `project-map`, section "Optional capstone: a resilient order platform" |
@@ -33,8 +47,10 @@ touch infra/state.env && source infra/state.env
 
 ## 1. Goal and scope
 
-### What gets built
-One product, three levels of failure tested. The Project 2 web and API tier accepts customers' requests. The Project 1 pipeline processes orders behind queues and a workflow. The Project 3 warm standby in Melbourne keeps the order table and documents replicated and can take over.
+### Technical inventory (reference, skip on first read)
+The list below is the reference inventory. The milestones explain each piece.
+
+The Project 2 web and API tier accepts customers' requests. The Project 1 pipeline processes orders behind queues and a workflow. The Project 3 warm standby in Melbourne keeps the order table and documents replicated and can take over.
 
 | Failure level | Mechanism | Game day |
 |---|---|---|

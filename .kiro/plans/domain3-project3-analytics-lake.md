@@ -1,6 +1,20 @@
-# Domain 3, Project 3: A streaming and batch analytics lake
+# Domain 3, Project 3: A streaming and batch analytics lake for an online outdoor-gear store (one place to ask which pages lead to purchases)
 
 **Status:** Draft, awaiting user approval. Nothing in this plan has been built or created in AWS.
+
+## The goal in plain English
+
+**What you are building:** Imagine an online outdoor-gear store with a website, a mobile app and an order system. You will build its first data platform: one place where every shopper click and each night's orders arrive, can be searched with SQL (database-style questions), and are shown on a dashboard. Everything is kept in cloud file storage (Amazon S3).
+
+**Why it is worth building:** Today analysts export order files every night and open them in spreadsheets. Click logs pile up on web servers until the disk fills. Marketing cannot tell which pages lead to purchases, and customer emails sit in files anyone can open.
+
+**What you will have at the end:**
+- Click events searchable within about two minutes of happening.
+- A live count of clicks per page for the last five minutes, updated within seconds, for an operations screen.
+- The nightly order file (millions of rows) cleaned and converted, then queried by a marketing user who sees everything except the email column.
+- A dashboard of which pages drive orders, and a report of how fresh and costly each choice was.
+
+**What you will learn for the exam:** Questions about getting data in, reshaping it, querying it and hiding sensitive columns ask for the best service per step. You will have measured the alternatives.
 
 | Item | Value |
 |---|---|
@@ -21,9 +35,13 @@
 
 ### Goal
 
+The plain-English version is in the section at the top. The paragraph below states the measurable targets the milestones check.
+
 Build one small data platform with a streaming path (events into Kinesis, Firehose, Parquet in S3), a batch path (daily order CSV transformed by Glue), a governed catalog, and a dashboard. Measure what each choice costs and how fresh the data is: ingestion latency, bytes scanned, DPU-hours, and a column-level permission proven to work (marketing never sees `customer_email`).
 
-### In scope
+### Technical inventory (reference, skip on first read)
+
+The list below is the reference inventory. The milestones explain each piece.
 
 - One KMS-encrypted S3 bucket with zone prefixes, a bucket policy denying non-TLS, an Athena workgroup with a 10 GB per-query scan limit.
 - Kinesis Data Streams (on-demand), a Python producer with retries, Firehose with JSON to Parquet conversion, a Lambda consumer writing rolling counts to DynamoDB.

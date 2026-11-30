@@ -1,6 +1,20 @@
-# Domain 4, Project 3: A network cost review and edge layer
+# Domain 4, Project 3: Find and cut SwiftDrop's network costs (a network cost review and edge layer)
 
 **Status:** Draft, awaiting user approval. Nothing in this plan has been built, and no AWS resource or project folder exists yet.
+
+## The goal in plain English
+
+**What you are building:** SwiftDrop's order-tracking service now runs in a private network for safety. Three months later the finance lead sees that "network" is the second-biggest cost after the servers. You act as cost investigator: measure each route, reroute the avoidable traffic, put a cache in front of pages that rarely change (CloudFront, AWS's content delivery network), and limit an abusive client.
+
+**Why it is worth building:** Nobody knows where the money goes. The private servers reach the internet through a NAT gateway (a paid doorway), phone apps fetch the same map images from the servers each time, and a partner's script sends thousands of requests a minute. Head office also wants a 4 TB nightly export and asks whether to buy a dedicated cable.
+
+**What you will have at the end:**
+- A before and after cost table built from your own measurements.
+- A visible drop in the doorway's charges after you add direct private routes to AWS storage.
+- A burst of abusive requests being slowed down while normal users are unaffected.
+- A written recommendation for head office (dedicated cable, VPN or plain internet).
+
+**What you will learn for the exam:** how to answer "NAT gateway charges are high, traffic is mostly to S3 and ECR, what cuts cost without hurting availability?".
 
 | Item | Value |
 |---|---|
@@ -18,7 +32,9 @@
 
 ## 1. Goal and scope
 
-### What is built
+### Technical inventory (reference, skip on first read)
+
+The list below is the reference inventory. The milestones explain each piece.
 
 Project 2 left SwiftDrop's order-tracking service in public subnets. This project does what a real review does next: moves the tasks into private subnets, measures what a NAT gateway really costs, replaces that traffic with endpoints where the arithmetic says so, puts CloudFront in front of the cacheable routes, throttles an abusive client at three layers, audits cross-zone traffic, and writes the decision for a head-office link. The finish is a before and after cost table built from your own measurements.
 

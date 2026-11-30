@@ -2,6 +2,20 @@
 
 **Status:** Draft, awaiting user approval. No code, folders, or AWS resources exist yet.
 
+## The goal in plain English
+
+**What you are building:** Imagine a furniture retailer whose product catalog and checkout run as a web service that other businesses also call. Today it sits on one server with its database on the same machine. You will rebuild it to run across three separate data centres (zones) in Sydney, behind a traffic splitter (a load balancer), with a standby database copy and a fast cache for product pages.
+
+**Why it is worth building:** The retailer has had three outages in a year: a full disk, a patch reboot during a sale, and a bad release deployed by hand. It has now promised a wholesale customer 99.9% monthly availability, with a service credit if it misses.
+
+**What you will have at the end:**
+- A server you shut down, and the site keeps working while a replacement appears by itself.
+- A whole zone you cut off, with the site still serving and the database switching to its copy in under a minute.
+- A bad release that rolls itself back.
+- A dashboard that shows availability against the 99.9% promise, and a written cost comparison showing why three zones cost less than a full second copy.
+
+**What you will learn for the exam:** Questions like "the application must stay available if an Availability Zone fails" or "which design gives high availability at the lowest cost".
+
 | Item | Value |
 |---|---|
 | Source of truth | `docs/domain/saa-c03-domain2-study-guide.html`, section `project-2` |
@@ -30,7 +44,9 @@ touch infra/state.env && source infra/state.env     # resource IDs created below
 
 ## 1. Goal and scope
 
-### What gets built
+### Technical inventory (reference, skip on first read)
+The list below is the reference inventory. The milestones explain each piece.
+
 A three-tier product catalog and checkout API for a furniture retailer that promises 99.9% monthly availability.
 
 | Workshop requirement | Design answer |

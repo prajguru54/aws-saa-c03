@@ -2,6 +2,20 @@
 
 **Status:** Draft, awaiting user approval. No code, folders, or AWS resources exist yet.
 
+## The goal in plain English
+
+**What you are building:** Imagine a small company that sells limited-edition merchandise in online "drops". Its old website did everything while the customer waited: charge the card, update stock, send the confirmation email. You will rebuild the order path so the site saves each order safely and answers at once. The slow jobs then run in the background, fed from waiting lines (queues) of work.
+
+**Why it is worth building:** The last drop sold out in four minutes. About a fifth of orders timed out, a slow email service froze the whole site, and support spent a week finding customers who were charged but never got an email. The next drop is ten times bigger.
+
+**What you will have at the end:**
+- A load test of 500 orders per second for five minutes, with every accepted order saved and fast replies.
+- A background job you broke on purpose, while the others and the website carried on and the bad message waited to be replayed.
+- The same order sent twice, and only one order and one charge.
+- Background workers that grow with the backlog and shrink when it clears.
+
+**What you will learn for the exam:** Questions like "handle sudden spikes without losing orders" or "a failure in one component must not affect the others", where the answer is a queue, a fan-out, a retry rule or a scaling rule.
+
 | Item | Value |
 |---|---|
 | Source of truth | `docs/domain/saa-c03-domain2-study-guide.html`, section `project-1` |
@@ -29,8 +43,8 @@ export P=saa-d2-p1                                                              
 
 ## 1. Goal and scope
 
-### What gets built
-An order pipeline for a limited-edition merchandise drop. `POST /orders` makes an order durable and returns `202`. Everything slow happens behind queues.
+### Technical inventory (reference, skip on first read)
+The list below is the reference inventory. The milestones explain each piece. `POST /orders` makes an order durable and returns `202`. Everything slow happens behind queues.
 
 | Requirement from the workshop | Design answer |
 |---|---|

@@ -1,6 +1,20 @@
-# Domain 4, Project 2: A cost-tuned order-tracking service
+# Domain 4, Project 2: Run SwiftDrop's order tracking for the least money (a cost-tuned order-tracking service)
 
 **Status:** Draft, awaiting user approval. Nothing in this plan has been built, and no AWS resource or project folder exists yet.
+
+## The goal in plain English
+
+**What you are building:** SwiftDrop is a Sydney courier start-up. Its phone app asks one service where each delivery is. Traffic comes in two waves, at lunch and at dinner, when about 300 requests a second arrive, and overnight it is almost silent. Operations also open a daily report for about two hours. You build that tracking service on AWS, then measure what every choice costs.
+
+**Why it is worth building:** A service sized for the lunch rush and left running all night wastes money. So do test copies running at 3 a.m. and a report database sitting idle 22 hours a day. Finance wants a cost per 1,000 requests and a yes or no on a long-term commitment, from measurements, not habit.
+
+**What you will have at the end:**
+- A tracking service that answers in under a quarter of a second at the lunch peak.
+- Test copies that switch off outside business hours, and a report database that pauses when nobody uses it.
+- A cheap, interruptible server stopped in the middle of a rush while the service keeps answering.
+- A printed cost per 1,000 requests and a written recommendation on whether to commit, backed by your numbers.
+
+**What you will learn for the exam:** how to choose the cheapest combination for spiky traffic and an occasionally used database, as in "which combination minimizes cost?".
 
 | Item | Value |
 |---|---|
@@ -18,7 +32,9 @@
 
 ## 1. Goal and scope
 
-### What is built
+### Technical inventory (reference, skip on first read)
+
+The list below is the reference inventory. The milestones explain each piece.
 
 SwiftDrop is a Sydney courier start-up. The order-tracking API has a double wave: weekday lunch (11:30 to 13:30) and dinner (17:30 to 20:00) peak near 300 requests per second, and overnight it is almost idle. Three operations: `POST /orders`, `GET /orders/{id}` (by far the most common, a few thousand hot orders read repeatedly) and `GET /reports/daily` (a relational aggregate opened about two hours a day).
 

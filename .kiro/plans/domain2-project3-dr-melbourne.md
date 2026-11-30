@@ -2,6 +2,19 @@
 
 **Status:** Draft, awaiting user approval. No code, folders, or AWS resources exist yet. Nothing has been enabled in Melbourne.
 
+## The goal in plain English
+
+**What you are building:** Imagine a freight forwarder whose invoicing service is called all day by customers and customs brokers. The invoices and their PDFs must stay in Australia. You will run the same service in Sydney and keep a ready standby copy in Melbourne, with the data copied across continuously and a locked backup that nobody can quietly delete.
+
+**Why it is worth building:** A regulator and the biggest customer both want proof of a tested plan for losing Sydney, with service back within 15 minutes and at most one minute of invoice data lost. Without it, a regional outage or a ransomware attack that wipes the data stops invoicing, and a recovery plan nobody has tried is only a guess. The finance team also caps the standby at 25% of the main site's running cost.
+
+**What you will have at the end:**
+- A simulated Sydney failure, with the service answering from Melbourne and a stopwatch reading to prove it.
+- Deleted data brought back from the locked backup.
+- A runbook with measured recovery time, measured data loss and the standby's cost.
+
+**What you will learn for the exam:** Questions like "RPO of one minute and RTO of 15 minutes at the lowest cost", and "ransomware deleted the data in the primary Region".
+
 | Item | Value |
 |---|---|
 | Source of truth | `docs/domain/saa-c03-domain2-study-guide.html`, section `project-3` |
@@ -32,7 +45,9 @@ touch infra/state.env && source infra/state.env       # IDs created below are ap
 
 ## 1. Goal and scope
 
-### What gets built
+### Technical inventory (reference, skip on first read)
+The list below is the reference inventory. The milestones explain each piece.
+
 An invoicing API for a freight forwarder, deployed from the same code to Sydney and Melbourne, with a measured recovery capability.
 
 | Requirement | Design answer |

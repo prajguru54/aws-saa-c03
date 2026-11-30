@@ -1,6 +1,20 @@
-# Plan: Domain 1 capstone: A secure SaaS starter
+# Plan: Domain 1 capstone: A secure SaaS starter (one product that combines the three workshops)
 
 **Status:** Draft, awaiting user approval. Nothing in this plan has been built. No AWS resource, project folder, or commit exists yet.
+
+## The goal in plain English
+
+**What you are building:** Imagine a small software company that sells an online service to business customers. Customers sign in, raise support tickets and store their documents. You will build it as one product that joins the three earlier projects. It runs in a locked-down production account with its own guardrails, uses the hardened ticket site, and keeps documents in the encrypted vault with a backup copy in Melbourne. Everything is recorded in a separate security account.
+
+**Why it is worth building:** Each earlier project was safe on its own, but real products fail where controls meet. A rule that is fine alone can block copying files to the backup Region. Without a joined-up build, you find such clashes during an outage.
+
+**What you will have at the end:**
+- Sign in as one customer and fail to read another customer's document.
+- Try to leave the organization or switch off logging from the production account, even as administrator, and be refused.
+- See findings from every account in one security view.
+- Disable the encryption key and watch uploads and downloads stop while the site stays up.
+
+**What you will learn for the exam:** You will practise the "best option under constraints" questions that mix several controls, such as access, network, encryption and recovery.
 
 | Item | Value |
 |---|---|
@@ -20,8 +34,8 @@
 
 ## 1. Goal and scope
 
-### What gets built
-One product that combines the three workshops:
+### Technical inventory (reference, skip on first read)
+The numbered list below is the reference inventory. The milestones explain each piece.
 
 1. **Management account** (from Project 1): Organizations, OUs, SCPs, IAM Identity Center. Runs no workload.
 2. **Prod workload account** `saa-d1-prod` in the **Prod OU**: WAF, internet-facing ALB, FastAPI on Fargate in private subnets, RDS PostgreSQL in isolated subnets, Cognito, VPC endpoints, an S3 vault (SSE-KMS multi-Region key, Object Lock), DynamoDB metadata.

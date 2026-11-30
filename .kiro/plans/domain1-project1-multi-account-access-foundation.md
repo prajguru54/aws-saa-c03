@@ -1,6 +1,20 @@
-# Plan: Domain 1, Project 1: A multi-account access foundation
+# Plan: Domain 1, Project 1: A safe starting setup for a startup's AWS accounts (multi-account access foundation)
 
 **Status:** Draft, awaiting user approval. Nothing in this plan has been built. No AWS resource, project folder, or commit exists yet.
+
+## The goal in plain English
+
+**What you are building:** Imagine a twelve-person startup that runs everything in one AWS account. Four engineers share one admin login, the owner login has no second sign-in step, and nobody can say who did what. You will set the company up properly. Production, development and experiments get separate accounts, using AWS Organizations (a way to group accounts and set rules over them). Everyone signs in as themselves, and every action is recorded where nobody can switch it off.
+
+**Why it is worth building:** Last month a contractor's experiment started costly servers in an unused Region, and the bill arrived before anyone noticed. A compliance consultant now wants better habits before the first enterprise customer signs. Without them, one leaked shared key reaches everything.
+
+**What you will have at the end:**
+- Try to switch off the activity record from a development account, even as administrator, and be refused.
+- Try to start a server in a banned Region and see it blocked.
+- Give an outside security reviewer read-only access without creating a user or handing over keys.
+- Get a morning report of missing second sign-in steps, old keys and unused roles.
+
+**What you will learn for the exam:** You will recognise questions like "developers must not be able to turn off logging even as administrators" and know which setting answers them.
 
 | Item | Value |
 |---|---|
@@ -17,9 +31,8 @@
 
 ## 1. Goal and scope
 
-### What gets built
-
-A real company's first-week foundation, built by hand first and then codified:
+### Technical inventory (reference, skip on first read)
+The numbered list below is the reference inventory. The milestones explain each piece.
 
 1. An AWS Organization (all features) with Security, Workloads (Dev, Prod), and Sandbox OUs and three new member accounts: Security, Dev, Sandbox.
 2. Root user hardening and IAM centralized root access.

@@ -1,6 +1,20 @@
-# Domain 3, Project 1: An elastic image-processing pipeline
+# Domain 3, Project 1: An elastic image-processing pipeline for a photo marketplace (turns uploaded photos into thumbnails and copes with a sale-day rush)
 
 **Status:** Draft, awaiting user approval. Nothing in this plan has been built or created in AWS.
+
+## The goal in plain English
+
+**What you are building:** Imagine a photo marketplace where sellers upload product photos, some of them 50 MB. You will build the part that takes every uploaded photo and makes three smaller versions for the shop pages. Photos go straight into cloud storage (Amazon S3), and a crew of workers that grows and shrinks on its own does the resizing.
+
+**Why it is worth building:** Today one server receives each photo, shrinks it and keeps the result on its own disk. During a weekend sale uploads jump from about 5 to 50 per second, the server runs out of power, and requests time out. Sellers retry, which makes it worse. A disk failure also lost thumbnails nobody could recreate.
+
+**What you will have at the end:**
+- Upload a big photo and watch three thumbnails appear within a minute.
+- Send ten times the normal traffic, watch the workers multiply, then shrink back.
+- Drop in a broken file and find it set aside for inspection, with nothing else held up.
+- A report of speed and the cost of 1,000 images.
+
+**What you will learn for the exam:** When a question describes spiky uploads and asks how to keep processing fast without losing files, you will know why a waiting line and workers that scale on waiting work are the best answer.
 
 | Item | Value |
 |---|---|
@@ -21,9 +35,13 @@
 
 ### Goal
 
+The plain-English version is in the section at the top. The paragraph below states the measurable targets the milestones check.
+
 Rebuild a photo marketplace's image path so that originals go straight to S3, every upload produces three thumbnails (200, 800, 1600 px wide) within 60 seconds at p95 during a 10x spike, bad files land in a dead-letter queue, and the worker fleet scales on backlog by itself. End with measured numbers: throughput, p50/p95/max time to thumbnail, peak task count, drain time, and compute cost per 1,000 images.
 
-### In scope
+### Technical inventory (reference, skip on first read)
+
+The list below is the reference inventory. The milestones explain each piece.
 
 - One S3 bucket with `uploads/` and `thumbs/` prefixes, SSE-S3, Block Public Access, lifecycle rule that aborts incomplete multipart uploads after 1 day.
 - Multipart upload script with a measured baseline (single stream vs 16 threads, 50 MB file).

@@ -1,6 +1,20 @@
-# Domain 4, Project 1: A tiered storage platform with cost visibility
+# Domain 4, Project 1: Stop PhotoShelf's storage bill from growing (a tiered storage platform with cost visibility)
 
 **Status:** Draft, awaiting user approval. Nothing in this plan has been built, and no AWS resource or project folder exists yet.
+
+## The goal in plain English
+
+**What you are building:** PhotoShelf is a small Sydney company where people share photo albums. Its cloud bill has grown 40 percent in three months and nobody can say why. You build a miniature copy of its storage, with made-up data: a bucket of photos (S3, AWS's file storage), a pile of log files and some disks. Then you add tools that label, sort, shrink and watch it.
+
+**Why it is worth building:** The founders see one number going up. Photos nobody has opened for a year cost the same as today's, 60 million tiny log files are never deleted, and no one can tell which team caused the jump.
+
+**What you will have at the end:**
+- A bill split by team, plus an alert that fires before spending gets out of hand.
+- Photos that move to cheaper storage on their own when nobody looks at them, and still open quickly when someone does.
+- Log files bundled into fewer, larger files, with old ones expiring automatically.
+- A report that sets predicted savings beside what you measured,.
+
+**What you will learn for the exam:** how to pick the cheapest storage that still meets the need, for questions like "reduce storage cost for varying access patterns while keeping millisecond access" or "attribute costs to teams".
 
 | Item | Value |
 |---|---|
@@ -18,7 +32,9 @@
 
 ## 1. Goal and scope
 
-### What is built
+### Technical inventory (reference, skip on first read)
+
+The list below is the reference inventory. The milestones explain each piece.
 
 PhotoShelf is a Sydney photo-sharing start-up whose storage bill rose 40 percent in three months. The inventory in the guide is: 6 TB of 3 MB photos in S3 Standard, 1.2 TB a month of 20 KB log objects (60 million objects, never deleted), twelve gp2 EBS volumes (three unattached) and about 200 snapshots without retention, a 500 GB weekly database dump kept forever in S3 Standard, and no tags, budget or per-team view.
 

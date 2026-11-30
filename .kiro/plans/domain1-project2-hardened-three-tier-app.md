@@ -1,6 +1,20 @@
-# Plan: Domain 1, Project 2: A hardened three-tier web application
+# Plan: Domain 1, Project 2: A locked-down customer support-ticket site (hardened three-tier web application)
 
 **Status:** Draft, awaiting user approval. Nothing in this plan has been built. No AWS resource, project folder, or commit exists yet.
+
+## The goal in plain English
+
+**What you are building:** Imagine a software company whose business customers log in to a support site to open tickets and follow replies. Today it runs on one server. The database can be reached from the internet, and its password once sat in a file committed to Git. A hired security test found all of that. You will rebuild the site on AWS the careful way, in layers, using AWS WAF (a filter for harmful web requests) and Amazon Cognito (a ready-made sign-in service).
+
+**Why it is worth building:** The site holds private customer data, so one slip becomes a breach. A search box once leaked rows when given a trick input. A surprise network bill is another risk.
+
+**What you will have at the end:**
+- Try to reach the app servers and the database straight from the internet, and fail.
+- Send that trick input and watch it blocked before it reaches the app.
+- Open a shell in a running container with no SSH and no open ports.
+- Compare what each defence costs per month, including a NAT gateway (a paid door to the internet).
+
+**What you will learn for the exam:** You will know which setting to reach for when a question says "protect X from Y", such as keeping a database off the internet or blocking SQL injection.
 
 | Item | Value |
 |---|---|
@@ -17,8 +31,8 @@
 
 ## 1. Goal and scope
 
-### What gets built
-A customer support-ticket API (FastAPI) rebuilt so that each layer is a control you can attack and measure:
+### Technical inventory (reference, skip on first read)
+The numbered list below is the reference inventory. The milestones explain each piece.
 
 1. VPC `saa-d1-p2-vpc` (10.0.0.0/16), two AZs, three tiers (public, app, isolated data), one route table per tier, no NAT gateway.
 2. Security groups chained `sg-alb -> sg-app -> sg-db` plus a stateless NACL on the data subnets.

@@ -1,6 +1,20 @@
-# Domain 3, Capstone: A product catalog and analytics platform
+# Domain 3, Capstone: A product catalog and analytics platform (one online store that combines the three projects into a single product)
 
 **Status:** Draft, awaiting user approval. Nothing in this plan has been built or created in AWS.
+
+## The goal in plain English
+
+**What you are building:** Imagine the outdoor-gear store from the three projects as one product. Sellers upload product photos and small copies are made automatically. Buyers worldwide open fast product pages showing them. Every click is recorded and each night's orders are added, so the team can see which pages drive sales.
+
+**Why it is worth building:** Joining the three projects raises problems none has alone. Thumbnails must be public while originals stay private. Recording clicks must not slow the page. Customer emails must stay hidden from analysts.
+
+**What you will have at the end:**
+- Upload a photo and watch its thumbnail appear on a product page, while the original stays unreachable.
+- Load pages quickly from far away, and open a dashboard of which pages lead to orders, emails hidden.
+- Four short written decisions on those joins, each backed by a measurement.
+- A table of which warning signal sits on which dashboard.
+
+**What you will learn for the exam:** Long scenario questions mix storage, scaling, databases, networks and analytics. You will practise choosing the best trade-off.
 
 **Important note on provenance.** The guide describes the capstone only as an idea (a paragraph, a diagram, and four open design questions). It defines **no milestones and no definition of done**. The milestones, checks, and commands below are **derived by this plan** from the three workshops and the guide's four questions. Where I invented structure, the text says "derived". Please review those parts first.
 
@@ -21,9 +35,13 @@
 
 ### Goal
 
+The plain-English version is in the section at the top. The paragraph below states the measurable targets the milestones check.
+
 One product with three flows. Sellers upload photos (P1 pipeline). Buyers load product pages through CloudFront (P2 stack), which also serves the thumbnails. Every page view and API request emits an event that lands in the lake (P3 stream and Parquet), and nightly orders from Aurora are exported and curated, so a dashboard shows which pages drive orders, with customer email hidden from analysts. The work is mostly in the seams: public thumbnails beside private originals, events on the hot path, PII tagging, and scaling and alarms across three signals.
 
-### In scope
+### Technical inventory (reference, skip on first read)
+
+The list below is the reference inventory. The milestones explain each piece.
 
 - All flows in the guide's diagram: seller upload, S3 event, SQS with DLQ, Fargate workers scaling on backlog, S3 thumbnails, CloudFront, ALB, FastAPI tasks scaling on requests per target, ElastiCache, RDS Proxy, Aurora writer and reader, Kinesis stream, Firehose to Parquet, S3 lake, Aurora nightly export, Glue ETL, Lake Formation and Athena, Quick dashboard (or chart-script fallback).
 - Written **decision records** for the four guide questions (section 2, decisions D-A to D-D).

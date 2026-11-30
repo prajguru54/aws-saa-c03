@@ -1,6 +1,20 @@
-# Domain 4 Capstone: A cost-governed platform for SwiftDrop
+# Domain 4 Capstone: A cost-governed platform for SwiftDrop (every cost has an owner)
 
 **Status:** Draft, awaiting user approval. Nothing in this plan has been built, no AWS resource, account or project folder exists yet, and the capstone is optional.
+
+## The goal in plain English
+
+**What you are building:** Three earlier projects each fixed one part of SwiftDrop, the Sydney courier start-up: storage, order tracking and network. Here you join them into one platform where every cost has an owner. Production and development run in separate AWS accounts (separate billing and permission boundaries). Rules keep costly mistakes out of development, and a weekly report ranks savings.
+
+**Why it is worth building:** Someone starts an oversized server in a forgotten Region, a resource has no label so nobody owns its bill, and the development copy runs all night. At month end there is one total and no one to ask.
+
+**What you will have at the end:**
+- A production setup and a development setup, with a budget for each that emails its owner.
+- A refused attempt to create an unlabelled resource or an oversized server, because the rules block it.
+- A development environment that switches itself off at night.
+- A weekly report that ranks savings across spending by team, network traffic and storage, plus written answers to four governance questions.
+
+**What you will learn for the exam:** how tags, policies and billing across several accounts work together, for questions on enforcing cost controls across an organization.
 
 | Item | Value |
 |---|---|
@@ -20,7 +34,9 @@
 
 ## 1. Goal and scope
 
-### What is built
+### Technical inventory (reference, skip on first read)
+
+The list below is the reference inventory. The milestones explain each piece.
 
 One system where every cost has an owner. The Project 2 order service runs in a **production account** inside Project 3's private-subnet, endpoint-based network, with CloudFront and a WAF rate rule in front. Project 1's storage patterns hold uploads (Intelligent-Tiering) and logs (batched, with lifecycle). A **development account** runs the scheduled-off pattern, and a service control policy keeps oversized EC2 types and unused Regions out of it. A weekly **reporter** combines Cost Explorer by tag, NAT and endpoint bytes, and storage per class into one report with a ranked savings list. A **budget per environment** alerts the owners.
 
