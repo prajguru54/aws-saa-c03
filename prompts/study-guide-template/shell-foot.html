@@ -79,7 +79,7 @@
     save();
   });
 
-  var narrow = window.matchMedia('(max-width: 62rem)');
+  var narrow = window.matchMedia('(max-width: 40rem)');
   var details = document.getElementById('toc-details');
   function syncOpen() { details.open = !narrow.matches; }
   syncOpen();
